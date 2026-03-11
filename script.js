@@ -1,25 +1,27 @@
 async function getWeather(){
 
-let city=document.getElementById("city").value;
+const city = document.getElementById("city").value;
 
-let apiKey="YOUR_API_KEY";
+const apiKey = "API KEY = 123abc456xyz";
 
-let url=`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${apiKey}`;
 
 try{
 
-let response=await fetch(url);
-let data=await response.json();
+const response = await fetch(url);
+const data = await response.json();
 
-document.getElementById("cityName").innerText=data.name;
-document.getElementById("temperature").innerText="Temperature: "+data.main.temp+" °C";
-document.getElementById("description").innerText="Weather: "+data.weather[0].description;
+document.getElementById("weather").innerHTML =
+`
+<h2>${data.name}</h2>
+<p>Temperature: ${data.main.temp}°C</p>
+<p>Weather: ${data.weather[0].description}</p>
+`;
 
 }
+
 catch(error){
-
-alert("City not found");
-
+document.getElementById("weather").innerHTML = "City not found";
 }
 
 }
