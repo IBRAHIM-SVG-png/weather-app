@@ -11,6 +11,11 @@ try{
 const response = await fetch(url);
 const data = await response.json();
 
+if(data.cod !== 200){
+document.getElementById("description").innerText = "City not found";
+return;
+}
+
 document.getElementById("cityName").innerText = data.name;
 
 document.getElementById("temperature").innerText =
@@ -22,7 +27,7 @@ document.getElementById("description").innerText =
 }
 
 catch(error){
-alert("City not found");
+document.getElementById("description").innerText = "Error fetching data";
 }
 
 }
